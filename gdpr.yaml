@@ -1,0 +1,22 @@
+variables:
+    digi_code_attribute_id: 'SELECT attribute_id FROM eav_attribute WHERE attribute_code = "digi_code" AND entity_type_id = (SELECT entity_type_id FROM eav_entity_type WHERE entity_type_code = "customer_address")'
+
+tables:
+    customer_address_entity_varchar:
+        converters:
+            value:
+                converter: 'randomizeText'
+                cache_key: 'digi_code'
+                condition: '{{attribute_id}} == @digi_code_attribute_id'
+
+    quote_address:
+        converters:
+            digi_code:
+                converter: 'randomizeText'
+                cache_key: 'digi_code'
+
+    sales_order_address:
+        converters:
+            digi_code:
+                converter: 'randomizeText'
+                cache_key: 'digi_code'
